@@ -2,6 +2,8 @@
 # argv[1] is JSON: {argv, env, steps: [{expect, send, delay?}], timeout}. Prints JSON {code, out, pending}.
 import json, os, pty, select, signal, sys, time
 
+import utils.transport
+import utils.session
 spec = json.loads(sys.argv[1])
 pid, fd = pty.fork()
 if pid == 0:
